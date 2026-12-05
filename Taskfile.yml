@@ -60,7 +60,7 @@ tasks:
     cmds:
     - task: default
 
-  expressjs:getpull-image:
+  getpull-image:
     desc: "Télécharge les images Docker définies dans le docker-compose.yml"
     silent: true
     cmds:
@@ -68,7 +68,7 @@ tasks:
       vars:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
 
-  expressjs:deploy:
+  deploy:
     desc: "Déploie les stacks Docker définies dans les fichiers docker-compose"
     silent: true
     cmds:
@@ -77,7 +77,7 @@ tasks:
         COMPOSE_FILE: "{{.DOCKERCOMPOSEFILE}}"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  expressjs:waiting:
+  waiting:
     desc: "Attend que les services soient opérationnels"
     silent: true
     cmds:
@@ -86,7 +86,7 @@ tasks:
         CONTAINERS: "www"
         STACK_NAME: "{{.STACK_NAME}}"
 
-  expressjs:ls:
+  ls:
     desc: "Liste les stacks et services Docker"
     silent: true
     cmds:
@@ -100,21 +100,34 @@ tasks:
     cmds:
     - docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) npm install
 
-  expressjs:exec:
+  exec:
     desc: "Exécute une commande dans un conteneur en cours d'exécution"
     silent: true
     cmds:
     - task: create:apps
-    - task: expressjs:getpull-image
-    - task: expressjs:deploy
-    - task: expressjs:waiting
-    - task: expressjs:ls
+    - task: getpull-image
+    - task: deploy
+    - task: waiting
+    - task: ls
 
-  expressjs:bash:
+  shell:
     desc: "Ouvre un shell bash dans le conteneur www"
     silent: true
     cmds:
     - task: docker:stack:shell
       vars:
-        STACK_NAME: "expressjs"
+        STACK_NAME: "{{.PROJECT_NAME}}"
         SERVICE_NAME: "www"
+
+  hooks:install:
+    desc: "Active les hooks Git versionnés (.githooks)"
+    cmds:
+    - git config core.hooksPath .githooks
+    - chmod +x .githooks/*
+    - echo "✅ Hooks Git activés (.githooks)"
+
+  hooks:uninstall:
+    desc: "Désinstalle les hooks Git (revient aux hooks par défaut)"
+    cmds:
+    - git config --unset core.hooksPath || true
+    - echo "✅ Hooks Git désinstallés"

@@ -21,6 +21,14 @@ Software:
 - [nodejs](https://nodejs.org/)
 - [lampy](https://github.com/koromerzhin/lampy)
 
+Config:
+
+docker swarm
+
+Hosts:
+
+- expressjs.traefik.me
+
 ## Download
 
 ```sh
@@ -32,6 +40,14 @@ cd expressjs
 
 Edit .env with .env.example
 
+## Git hooks
+
+```sh
+task hooks:install
+```
+
+Active les hooks versionnés dans `.githooks/` (pre-commit: `task lint:all`, commit-msg: Conventional Commits).
+
 ## Create apps
 
 ```sh
@@ -41,7 +57,7 @@ task create:apps
 ## Launch
 
 ``` sh
-task expressjs:exec
+task exec
 ```
 
 ## Author
