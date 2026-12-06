@@ -98,7 +98,10 @@ tasks:
     desc: "Crée une nouvelle application Express Js dans le dossier apps"
     silent: true
     cmds:
-    - docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) npm install
+    - |
+      if [ ! -d "apps" ]; then
+        docker run --rm -v $(pwd)/apps:/var/www -w /var/www $(awk '/www:/ {f=1} f && /image:/ {print $2; exit}' {{.DOCKERCOMPOSEFILE}}) npm install
+      fi
 
   exec:
     desc: "Exécute une commande dans un conteneur en cours d'exécution"
