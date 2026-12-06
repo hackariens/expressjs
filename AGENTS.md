@@ -20,7 +20,7 @@ Express.js app (`apps/`, package name `back`) deployed as a Docker Swarm service
 
 - `task exec` — full one-shot: pull images, deploy lampy-less app stack, wait for `www`, list services. Run from repo root (compose uses `${PWD}` bind mounts).
 - `task deploy` — redeploy after compose/config changes.
-- `task shell` — bash into the `www` container.
+- `task shell` — shell into the `www` container.
 - `task lint:all` — yml + md + action + docker lint (also the pre-commit gate).
 - `task hooks:install` / `task hooks:uninstall`.
 - `npm run release` — release-it, only from `main`; runs `task lint:all` and regenerates `CHANGELOG.md`.
